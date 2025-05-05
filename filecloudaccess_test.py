@@ -61,7 +61,7 @@ class TestFileCloudAccess(unittest.TestCase):
 
         with self.assertRaises(Exception) as context:
             filecloud.download("path/to/file", "destination/file")
-        self.assertEqual(str(context.exception), "Info failure")
+        self.assertEqual(str(context.exception), "Download failure")
 
 
 if __name__ == "__main__":
