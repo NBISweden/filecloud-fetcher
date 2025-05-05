@@ -101,7 +101,7 @@ class FileCloudAccess:
         )
 
         if r.status_code != 200:
-            raise FileCloudAccessError("Info failure")
+            raise FileCloudAccessError("Download failure")
 
         with open(dest, "wb") as f:
             for p in r.iter_content(chunk_size=CHUNKSIZE):
