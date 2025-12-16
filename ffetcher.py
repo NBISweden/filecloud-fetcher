@@ -54,13 +54,17 @@ class Config(metaclass=Singleton):
             return
 
         confdir = click.get_app_dir(app_name=TOOLNAME)
-        with open(f"{confdir}/ffetcher.yaml", "rb") as cfg:
-            cfgdata = dict(yaml.safe_load(cfg))
-            self.read = True
 
-            for k in ("url", "username", "password"):
-                if k in cfgdata:
-                    self.__setattr__(k, cfgdata[k])
+        try:
+            with open(f"{confdir}/ffetcher.yaml", "rb") as cfg:
+                cfgdata = dict(yaml.safe_load(cfg))
+                self.read = True
+
+                for k in ("url", "username", "password"):
+                    if k in cfgdata:
+                        self.__setattr__(k, cfgdata[k])
+        except FileNotFoundError:
+            pass
 
     def maybe_write(self: typing.Self, params: ConfigValues) -> None:
         """Potentially offer the chance to store details for reuse"""
